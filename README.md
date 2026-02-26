@@ -5,7 +5,7 @@ This repository contains Terraform Code in which all Cloudflare configurations &
 ## Features & Code Details
   **Secure Network:** Creates a private virtual network (VNet) for the Cloudflared agent VM, which is not exposed to the public internet
   
-  **Automated Coudflared Agent VM:**
+  **Automated Cloudflared Agent VM:**
     Provisions a Linux VM to automatically run the Cloudflared agent
   
   **Network Security:** 
