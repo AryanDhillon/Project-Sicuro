@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Environment</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the Montserrat font */
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+    <!-- Tailwind CSS Customization for Red Shades -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#E11B22',
+                        'light-red-100': '#FEEAEA',
+                        'light-red-200': '#F5C4C6',
+                        'dark-red-700': '#C0151C',
+                        'dark-red-800': '#B01017',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel CDN for JSX transformation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        // Main App component
+        const App = () => {
+            // Placeholder for future demo cards (5 of them to fill the grid)
+            const placeholderDemos = Array.from({ length: 5 }).map((_, i) => (
+                <div key={`placeholder-${i}`} className="relative rounded-xl overflow-hidden shadow-lg bg-gray-100 border border-light-red-200 flex flex-col items-center justify-center p-6 text-center h-80">
+                    <p className="text-gray-400 text-xl font-extrabold tracking-tight">Future Demo {i + 3}</p>
+                    <p className="text-gray-400 text-base mt-2">Coming Soon!</p>
+                </div>
+            ));
+
+            return (
+                // Main container with responsive padding and a light background for the red and white theme
+                <div className="relative min-h-screen text-gray-800 font-montserrat p-4 sm:p-8 md:p-12 lg:p-16 overflow-hidden z-10">
+                    {/* Header section with a clean, professional look. Now responsive for mobile and desktop. */}
+                    {/* On small screens, the items will stack vertically with more padding. On medium screens and up, they will be in a row. */}
+                    <header className="relative z-10 flex flex-col md:flex-row justify-between items-center mb-6 bg-white shadow-md border-b-4 border-primary-red p-4 rounded-lg">
+                        {/* Logo section - centered on mobile, aligned to the start on desktop. */}
+                        {/* The logo now has a consistent height and the container prevents it from being smushed. */}
+                        <div className="flex items-center justify-center w-full md:w-1/3 md:justify-start mb-4 md:mb-0">
+                            {/* Logo image - fixed height and auto width to maintain aspect ratio on all screens */}
+                            <img src="https://tridentconsulting.ca/wp-content/uploads/2025/02/TC-Logo-Red-Variation-Final-800x290.png" alt="Trident Consulting Logo" className="h-12 w-auto" />
+                        </div>
+                        
+                        {/* Title section - full width and centered on all screen sizes. */}
+                        <div className="flex-grow text-center w-full md:w-auto">
+                            {/* Full title for medium screens and up, shorter title for small screens */}
+                            <h1 className="hidden sm:block text-2xl font-bold text-gray-800">Trident Demo Environment</h1>
+                            <h1 className="block sm:hidden text-xl font-bold text-gray-800">Trident Demos</h1>
+                        </div>
+                        
+                        {/* Navigation section - hidden on mobile for simplicity. */}
+                        <nav className="hidden md:flex justify-end w-1/3">
+                            {/* You can add navigation links here */}
+                        </nav>
+                    </header>
+
+                    {/* Demos section */}
+                    <section className="relative z-10 mb-16 pt-12">
+                        <h3 className="text-3xl sm:text-4xl font-bold text-center mb-10 text-primary-red">Our Demos</h3>
+                        {/* The grid is responsive, changing from 1 column on mobile to 4 on large screens */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            {/* Grafana Tile with separate links and distinct hover effects */}
+                            <div className="relative group rounded-xl overflow-hidden shadow-lg bg-white border border-light-red-200 flex flex-col h-80 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500">
+                                {/* Top Red Banner */}
+                                <div className="bg-primary-red p-6 flex items-center justify-center h-40">
+                                    <h4 className="text-3xl font-extrabold text-white tracking-tight">Grafana</h4>
+                                </div>
+                                {/* Content Area with separate links and a higher z-index */}
+                                <div className="p-6 flex-grow flex flex-col justify-between relative z-20">
+                                    <div>
+                                        <h4 className="text-2xl font-extrabold mb-2 text-primary-red tracking-tight">Grafana</h4>
+                                        <p className="text-gray-700 text-base leading-relaxed mb-4">View our Grafana dashboards.</p>
+                                    </div>
+                                    <div className="flex flex-col space-y-2 text-sm font-medium">
+                                        <a href="https://grafana.tridentlabs.cloud" target="_blank" rel="noopener noreferrer" className="cursor-pointer text-primary-red hover:text-dark-red-700 hover:underline transition-all duration-300 transform hover:scale-105 active:scale-95">
+                                            View Demo &rarr;
+                                        </a>
+                                        <a href="https://github.com/Trident-Labs-Canada/asset-view-demo/branches" target="_blank" rel="noopener noreferrer" className="cursor-pointer text-primary-red hover:text-dark-red-700 hover:underline transition-all duration-300 transform hover:scale-105 active:scale-95">
+                                            Source Code &rarr;
+                                        </a>
+                                    </div>
+                                </div>
+                                {/* Overlay for hover effect on the entire tile - now has a lower z-index */}
+                                <div className="absolute inset-0 bg-dark-red-800 opacity-0 group-hover:opacity-20 transition-opacity duration-500 rounded-xl z-10"></div>
+                            </div>
+                            
+                            {/* Backstage Tile (Placeholder) */}
+                            <div className="relative rounded-xl overflow-hidden shadow-lg bg-gray-100 border border-light-red-200 flex flex-col items-center justify-center p-6 text-center h-80">
+                                <p className="text-gray-400 text-xl font-extrabold tracking-tight">Backstage</p>
+                                <p className="text-gray-400 text-base mt-2">Coming Soon!</p>
+                            </div>
+
+                            {/* Placeholder tiles for future expansion */}
+                            {placeholderDemos}
+                        </div>
+                    </section>
+
+                    {/* Resources Section */}
+                    <section className="relative z-10 text-center bg-primary-red p-8 rounded-xl shadow-lg mt-16">
+                        <h3 className="text-3xl font-bold mb-4 text-white">Demo Environment Resources</h3>
+                        <p className="text-lg text-light-red-100 mb-6 leading-relaxed">
+                            Essential links for maintenance, updates, and configuration needs.
+                        </p>
+                        <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-8 text-lg font-semibold flex-wrap">
+                            {/* Links with added hover scale effect */}
+                            <a href="https://tridentcanada.atlassian.net/wiki/x/KAACB" target="_blank" rel="noopener noreferrer" className="text-white hover:underline transition-all duration-100 active:scale-95 active:opacity-75 hover:scale-105 transform cursor-pointer">
+                                Confluence Documentation
+                            </a>
+                            <a href="https://tridentlabs.cloud" target="_blank" rel="noopener noreferrer" className="text-white hover:underline transition-all duration-100 active:scale-95 active:opacity-75 hover:scale-105 transform cursor-pointer">
+                                Demo Site
+                            </a>
+                            <a href="https://github.com/Trident-Labs-Canada/demoportal-website/blob/main/index.html" target="_blank" rel="noopener noreferrer" className="text-white hover:underline transition-all duration-100 active:scale-95 active:opacity-75 hover:scale-105 transform cursor-pointer">
+                                Source Code
+                            </a>
+                        </div>
+                    </section>
+
+                    {/* Footer section */}
+                    <footer className="relative z-10 text-center text-gray-500 mt-12 text-sm">
+                        <p>&copy; {new Date().getFullYear()} Trident Consulting. All rights reserved.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        // Render the App component
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
